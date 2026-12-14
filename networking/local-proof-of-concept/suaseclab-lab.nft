@@ -1,0 +1,19 @@
+table inet suaseclab_lab {
+    chain input {
+        type filter hook input priority -5; policy accept;
+
+        iifname "br-lab" ip protocol udp udp sport 68 udp dport 67 counter accept
+        iifname "br-lab" counter drop
+    }
+
+    chain forward {
+        type filter hook forward priority -5; policy accept;
+
+        iifname "br-lab" oifname "cni0" ip saddr 10.77.0.2 ip daddr 10.42.0.184 ct original ip daddr 10.43.91.34 tcp dport { 80, 443 } ct direction original counter accept
+
+        iifname "cni0" oifname "br-lab" ip saddr 10.42.0.184 ip daddr 10.77.0.2 ct state established ct direction reply counter accept
+
+        iifname "br-lab" counter drop
+        oifname "br-lab" counter drop
+    }
+}

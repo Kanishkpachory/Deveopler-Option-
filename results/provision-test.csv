@@ -1,0 +1,22 @@
+date,test,expected,actual,result
+2026-11-30,Namespace creation,Created,Created,Pass
+2026-11-30,Storage,4 bound volumes,4 bound volumes,Pass
+2026-11-30,Backup restoration,Completed,Completed,Pass
+2026-11-30,Kata deployment,Running,Running,Pass
+2026-11-30,Guest kernel,6.18.56,6.18.56,Pass
+2026-11-30,Database,Running,Running,Pass
+2026-11-30,WordPress,Accessible,Accessible,Pass
+2026-11-30,Network policy,Present,Present,Pass
+2026-11-30,Student 03 to Student 01,Connection fails,curl error 7,Pass
+2026-11-30,Student 01 to Student 03,Connection fails,curl error 7,Pass
+2026-11-30,Student 03 to Student 02,Connection fails,curl error 7,Pass
+2026-11-30,Student 03 to SUASecLab,Connection fails,curl error 7,Pass
+2026-12-01,Standard provisioning,Completed,Completed,Pass
+2026-12-01,Standard storage,4 bound volumes,4 bound volumes,Pass
+2026-12-01,Standard kernel,Host kernel,Host kernel,Pass
+2026-12-01,Standard database,Running,Running,Pass
+2026-12-01,Standard WordPress,Accessible,Accessible,Pass
+2026-12-01,Standard network policy,Present,Present,Pass
+2026-12-01,Student 04 to Student 03,Connection fails,curl error 7,Pass
+2026-12-01,Student 03 to Student 04,Connection fails,curl error 7,Pass
+2026-12-01,Student 04 to Student 01,Connection fails,curl error 7,Pass

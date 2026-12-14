@@ -1,0 +1,4 @@
+date,runtime,cms_instances,baseline_mib,average_used_mib,additional_mib,per_instance_mib,node_cpu_m,node_memory_mib,total_pod_cpu_m,total_pod_memory_mib,swap_mib,functional_instances,status
+2026-12-02,standard,1,1307.67,1450.33,142.67,142.67,81,1206,1,180,0,1,preliminary
+2026-12-02,standard,5,1307.67,2030.00,722.33,144.47,81,1750,5,699,0,5,preliminary
+2026-12-02,kata,5,1322.33,3656.67,2334.33,466.87,118,3601,6,766,0,5,preliminary

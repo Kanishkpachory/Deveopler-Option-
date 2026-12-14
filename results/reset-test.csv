@@ -1,0 +1,21 @@
+test,expected,actual,result
+Stop CMS,Stopped,Stopped,Pass
+Old storage,Removed,Removed,Pass
+New storage,4 bound volumes,4 bound volumes,Pass
+Backup restoration,Completed,Completed,Pass
+Student 03 test file,Removed,Removed,Pass
+Student 02 test file,Present,Present,Pass
+Kata runtime,Unchanged,Unchanged,Pass
+Service IP,Unchanged,Unchanged,Pass
+Database,Running,Running,Pass
+WordPress,Accessible,Accessible,Pass
+CMS pods,5 running,5 running,Pass
+Standard reset,Completed,Completed,Pass
+Student 04 test file,Removed,Removed,Pass
+Standard storage,4 new bound volumes,4 new bound volumes,Pass
+Standard runtime,Unchanged,Unchanged,Pass
+Standard service IP,Unchanged,Unchanged,Pass
+Standard database,Running,Running,Pass
+Standard WordPress,Accessible,Accessible,Pass
+Student 02 data,Preserved,Preserved,Pass
+CMS pods after standard reset,5 running,5 running,Pass
