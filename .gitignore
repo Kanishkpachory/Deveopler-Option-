@@ -63,3 +63,15 @@ desktop.ini
 # Logs / temp
 *.log
 tmp/
+
+# ----- Seed-based pipeline (Kanishk) -----
+REFERENCE_SEED
+/generated/
+configuration.json
+flags.txt
+install_script.sh
+wp-db-password
+wp-admin-password
+
+# Un-ignore our pipeline helper (name includes "secret" but it is a script, not a secret value)
+!derive-secrets.sh
