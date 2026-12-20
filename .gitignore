@@ -75,3 +75,5 @@ wp-admin-password
 
 # Un-ignore our pipeline helper (name includes "secret" but it is a script, not a secret value)
 !derive-secrets.sh
+!k8s/cms-config.example.yaml
+!k8s/cms-secrets.example.yaml
