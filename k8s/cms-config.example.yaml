@@ -1,0 +1,12 @@
+# Eg. only. the real secret is made by generator/provision-k3s.sh
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cms-config
+type: Opaque
+stringData:
+  configuration.json: |
+    {
+      "wp": { "password": "CHANGE_ME", "db": { "password": "CHANGE_ME" } },
+      "joker": { "flag": "CHANGE_ME" }
+    }
