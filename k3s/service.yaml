@@ -14,3 +14,18 @@ spec:
     - name: https
       port: 443
       targetPort: 443
+    - name : ssh
+      port: 22
+      targetPort: 22
+    - name: smtp
+      port  : 25
+      targetPort: 25
+    - name : imap
+      port: 143
+      targetPort: 143
+    - name: submission
+      port  :  587
+      targetPort: 587
+    - name: imaps
+      port: 993
+      targetPort : 993
