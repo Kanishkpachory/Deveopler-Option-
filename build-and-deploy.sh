@@ -9,9 +9,9 @@ echo "Image: $IMAGE"
 echo "Container :$CONTAINER"
 
 rm -rf "$PIPELINE_DIR/generated"
-"$PIPELINE_DIR/generate.sh"
-"$PIPELINE_DIR/inject-joker.sh"
-"$PIPELINE_DIR/derive-secrets.sh" >/dev/null
+"$PIPELINE_DIR/generator/generate.sh"
+"$PIPELINE_DIR/generator/inject-joker.sh"
+"$PIPELINE_DIR/generator/derive-secrets.sh" >/dev/null
 
 FINAL_HASH=$(sha256sum "$PIPELINE_DIR/generated/configuration.json" | awk '{print $1}')
 echo "Final hash:$FINAL_HASH"
