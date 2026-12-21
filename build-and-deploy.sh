@@ -29,6 +29,12 @@ if [ "$mode" = "k8s" ]; then
         exit 1
     fi
     command -v k3s >/dev/null 2>&1 || { echo "ERROR :k3s not found" >&2; exit 1; }
+    #importing the img onl;y if k3 does not have it.
+    if ! sudo k3s ctr -n k8s.io images ls -q | grep -xF "docker.io/library/$image" >/dev/null; then
+        docker image inspect "$image" >/dev/null 2>&1 || { echo "ERROR: image $image not found in K3s or Docker" >&2; exit 1; }
+        echo "Importing $image into K3s"
+        docker save "$image" | sudo k3s ctr -n k8s.io images import -
+    fi
 fi
 
 echo "G03 CMS build and deploy"
@@ -61,8 +67,9 @@ if [ "$mode" = "docker" ]; then
     echo "DONE hash :$final_hash"
     exit 0
 fi
-#step 2: k8s mode
+#step 2 : k8s mode
 "$project_dir/generator/provision-k3s.sh" "$namespace" "$project_dir/generated"
+sudo k3s kubectl apply -n "$namespace" -f "$project_dir/hardening/network-policy.yaml"
 sudo k3s kubectl apply -n "$namespace" -f "$project_dir/k3s/storage.yaml" -f "$project_dir/k3s/deployment.yaml" -f "$project_dir/k3s/service.yaml"
 echo "Done"
 echo "namespace :$namespace"
