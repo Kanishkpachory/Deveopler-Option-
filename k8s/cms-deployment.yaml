@@ -1,0 +1,77 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cms
+  labels:
+    app: cms
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cms
+  template:
+    metadata:
+      labels:
+        app: cms
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: cms
+          image: suaseclab-cms:g03
+          imagePullPolicy: Never
+          ports:
+            - containerPort : 22
+            - containerPort: 80
+            - containerPort: 443
+            - containerPort: 25
+            - containerPort : 143
+            - containerPort : 587
+            - containerPort: 993
+          volumeMounts:
+            - name:  cms-config
+              mountPath: /run/config
+              readOnly: true
+            - name:  cms-secrets
+              mountPath: /run/secrets
+              readOnly: true
+      volumes:
+        - name: cms-config
+          secret:
+            secretName: cms-config
+            defaultMode: 0400
+        - name: cms-secrets
+          secret:
+            secretName: cms-secrets
+            defaultMode: 0400
+---
+apiVersion: v1
+kind : Service
+metadata:
+  name : cms
+  labels:
+    app: cms
+spec:
+  selector:
+    app: cms
+  ports :
+    - name : ssh
+      port: 22
+      targetPort: 22
+    - name : http
+      port: 80
+      targetPort: 80
+    - name: https
+      port : 443
+      targetPort : 443
+    - name: smtp
+      port: 25
+      targetPort: 25
+    - name: imap
+      port : 143
+      targetPort: 143
+    - name : submission
+      port: 587
+      targetPort: 587
+    - name: imaps
+      port : 993
+      targetPort: 993
