@@ -1,0 +1,11 @@
+source,target,port,before,after
+student-1,student-2,80,OPEN,BLOCKED
+student-2,student-1,80,OPEN,BLOCKED
+kali-test-pod,student-1,22,not_tested,OPEN
+kali-test-pod,student-1,25,not_tested,OPEN
+kali-test-pod,student-1,80,BLOCKED,OPEN
+kali-test-pod,student-1,143,not_tested,OPEN
+kali-test-pod,student-1,443,not_tested,OPEN
+kali-test-pod,student-1,587,not_tested,OPEN
+kali-test-pod,student-1,993,not_tested,OPEN
+kali-test-pod,student-2,80,BLOCKED,BLOCKED
