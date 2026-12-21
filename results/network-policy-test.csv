@@ -8,4 +8,4 @@ kali-test-pod,student-1,143,not_tested,OPEN
 kali-test-pod,student-1,443,not_tested,OPEN
 kali-test-pod,student-1,587,not_tested,OPEN
 kali-test-pod,student-1,993,not_tested,OPEN
-kali-test-pod,student-2,80,BLOCKED,BLOCKED
+kali-test-pod,student-2,80,not_tested,BLOCKED
