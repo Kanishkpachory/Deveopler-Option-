@@ -63,7 +63,7 @@ if [ "$mode" = "docker" ]; then
 fi
 #step 2: k8s mode
 "$project_dir/generator/provision-k3s.sh" "$namespace" "$project_dir/generated"
-sudo k3s kubectl apply -n "$namespace" -f "$project_dir/k8s/cms-deployment.yaml"
+sudo k3s kubectl apply -n "$namespace" -f "$project_dir/k3s/storage.yaml" -f "$project_dir/k3s/deployment.yaml" -f "$project_dir/k3s/service.yaml"
 echo "Done"
 echo "namespace :$namespace"
 echo "config hash : $final_hash"
