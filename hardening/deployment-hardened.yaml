@@ -1,51 +1,68 @@
-
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: cms
 spec:
   replicas: 1
-  strategy:
+  strategy :
     type: Recreate
   selector:
     matchLabels:
       app: cms
   template:
-    metadata:
+    metadata :
       labels:
         app: cms
-    spec:
+    spec :
       automountServiceAccountToken: false
       securityContext:
         seccompProfile:
           type: RuntimeDefault
       containers:
         - name: cms
-          image: docker.io/library/suasploitable-cms:integrated
-          imagePullPolicy: Never
-          command: ["/entrypoint-integrated.sh"]
+          image: docker.io/library/suaseclab-cms:g03
+          imagePullPolicy : Never
           ports:
-            - containerPort: 80
+            - containerPort: 22
+            - containerPort : 25
+            - containerPort : 80
+            - containerPort: 143
             - containerPort: 443
+            - containerPort : 587
+            - containerPort: 993
           volumeMounts:
             - name: db
               mountPath: /var/lib/mysql
             - name: wp
               mountPath: /srv/wp
-            - name: mail
+            - name : mail
               mountPath: /var/mail
             - name: tls
               mountPath: /srv/certs
-      volumes:
+            - name: cms-config
+              mountPath: /run/config
+              readOnly: true
+            - name: cms-secrets
+              mountPath: /run/secrets
+              readOnly : true
+      volumes :
         - name: db
           persistentVolumeClaim:
             claimName: cms-db
-        - name: wp
-          persistentVolumeClaim:
+        - name : wp
+          persistentVolumeClaim  :
             claimName: cms-wp
-        - name: mail
+        - name : mail
           persistentVolumeClaim:
-            claimName: cms-mail
+            claimName : cms-mail
         - name: tls
-          persistentVolumeClaim:
+          persistentVolumeClaim :
             claimName: cms-tls
+        - name: cms-config
+          secret :
+            secretName: cms-config
+            defaultMode: 0400
+        - name: cms-secrets
+          secret:
+            secretName: cms-secrets
+            defaultMode : 0400
