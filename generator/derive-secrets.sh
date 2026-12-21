@@ -1,8 +1,9 @@
 #!/bin/bash
 set -e
-PIPELINE_DIR="$(cd "$(dirname "$0")" && pwd)"
-CONFIG="$PIPELINE_DIR/generated/configuration.json"
-SECRETS_DIR="$PIPELINE_DIR/generated/secrets"
+PIPELINE_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+OUT_DIR="${1:-$PIPELINE_DIR/generated}"
+CONFIG="$OUT_DIR/configuration.json"
+SECRETS_DIR="$OUT_DIR/secrets"
 
 if [ ! -f "$CONFIG" ]; then
   echo "[secrets]ERROR : $CONFIG missing run generate.sh +inject-joker.sh first"
