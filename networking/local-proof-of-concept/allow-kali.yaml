@@ -17,3 +17,13 @@ spec:
           port: 80
         - protocol: TCP
           port: 443
+        - protocol:  TCP
+          port : 22
+        - protocol: TCP
+          port: 25
+        - protocol: TCP
+          port  : 143
+        - protocol:  TCP
+          port: 587
+        - protocol: TCP
+          port : 993
