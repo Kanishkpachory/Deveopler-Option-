@@ -1,31 +1,24 @@
 #!/bin/bash
 set -e
-
-OUTPUT_DIR="${1:-$HOME/G03-pipeline/generated}"
-CONFIG="$OUTPUT_DIR/configuration.json"
-INSTALL="$OUTPUT_DIR/install_script.sh"
-
-if [ ! -f "$CONFIG" ] || [ ! -f "$INSTALL" ]; then
-    echo "ERROR :$CONFIG or $INSTALL missing.Run generate.sh first." >&2
+set -o pipefail
+project_dir="$(cd "$(dirname "$0")/.." && pwd)"
+out_dir="${1:-$project_dir/generated}"
+config="$out_dir/configuration.json"
+install="$out_dir/install_script.sh"
+if [ ! -f "$config" ] || [ ! -f "$install" ]; then
+    echo "ERROR :$config / $install missing. Run generate.sh first">&2
     exit 1
 fi
-
-#Extract joker flag
-JOKER_FLAG=$(grep -oE 's\|FLAG\|[^|]+\|' "$INSTALL" | head -1 | sed -E 's/s\|FLAG\|([^|]+)\|/\1/')
-
-if [ -z "$JOKER_FLAG" ]; then
-    echo "ERROR : joker flag not found in install_script.sh" >&2
+joker_flag=$(grep -oE 's\|FLAG\|[^|]+\|' "$install" | head -1 | sed -E 's/s\|FLAG\|([^|]+)\|/\1/' || true)
+if [ -z "$joker_flag" ]; then
+    echo "ERROR :Joker flag not found in install_script.sh">&2
     exit 1
 fi
-
-echo "[inject] Joker flag extracted (value redacted, ${#JOKER_FLAG} chars)"
-
-# Inject into config via jq
-TMP=$(mktemp)
-jq --arg f "$JOKER_FLAG" '.joker.flag = $f' "$CONFIG" > "$TMP"
-mv "$TMP" "$CONFIG"
-
-# Verify
-NEW_HASH=$(sha256sum "$CONFIG" | awk '{print $1}')
-echo "[inject] .joker.flag set in $CONFIG"
-echo "[inject] New config hash: $NEW_HASH"
+echo "[inject] Joker flag found (value hidden,${#joker_flag} chars)"
+tmp=$(mktemp)
+trap 'rm -f "$tmp"' EXIT
+jq --arg f "$joker_flag" '.joker.flag = $f' "$config" > "$tmp"
+mv "$tmp" "$config"
+new_hash=$(sha256sum "$config" | awk '{print $1}')
+echo "[inject] joker.flag set in $config"
+echo "[inject] new config hash: $new_hash"
