@@ -1,51 +1,50 @@
 #!/bin/bash
 set -e
-
-PIPELINE_DIR="$(cd "$(dirname "$0")" && pwd)"
-PROF_PY="$HOME/suaseclab/virtual-machines/scripts/programs/suasploitable/data_center/python"
-WORDLIST_DIR="$HOME/suaseclab/virtual-machines/files"
-OUTPUT_DIR="$PIPELINE_DIR/generated"
-
-if [ ! -f "$PIPELINE_DIR/REFERENCE_SEED" ]; then
-    echo "ERROR: REFERENCE_SEED missing at $PIPELINE_DIR" >&2
+set -o pipefail
+project_dir="$(cd "$(dirname "$0")/.." && pwd)"
+vm_dir="${SUASECLAB_VM_DIR:-$HOME/suaseclab/virtual-machines}"
+prof_py="$vm_dir/scripts/programs/suasploitable/data_center/python"
+wordlist_dir="$vm_dir/files"
+out_dir="${1:-$project_dir/generated}"
+if [ -n "$SEED" ]; then
+    seed="$SEED"
+elif [ -f "$project_dir/REFERENCE_SEED" ]; then
+    seed=$(tr -d '[:space:]' < "$project_dir/REFERENCE_SEED")
+else
+    echo "ERROR :set SEED or add REFERENCE_SEED at $project_dir">&2
     exit 1
 fi
-if [ ! -f "$PROF_PY/cms.py" ]; then
-    echo "ERROR: Prof's cms.py not found at $PROF_PY" >&2
+
+if [ ! -f "$prof_py/cms.py" ]; then
+    echo "ERROR :cms not found at $prof_py" >&2
     exit 1
 fi
 for w in 500-worst-passwords.txt ssh-betterdefaultpasslist.txt; do
-    if [ ! -f "$WORDLIST_DIR/$w" ]; then
-        echo "ERROR: wordlist $WORDLIST_DIR/$w missing" >&2
+    if [ ! -f "$wordlist_dir/$w" ]; then
+        echo "ERROR:wordlist $wordlist_dir/$w missing" >&2
         exit 1
     fi
 done
-
-SEED=$(tr -d '[:space:]' < "$PIPELINE_DIR/REFERENCE_SEED")
-SSH_PASSWORD="${SSH_PASSWORD:?Set SSH_PASSWORD env var (see prof's suasploitable-cms.pkr.hcl for the VM-faithful value)}"
-
-echo "[gen] SEED=$SEED"
-
-cp -f "$WORDLIST_DIR/500-worst-passwords.txt"       /tmp/
-cp -f "$WORDLIST_DIR/ssh-betterdefaultpasslist.txt" /tmp/
+SSH_PASSWORD="${SSH_PASSWORD:?Set SSH_PASSWORD env var}"
+echo "[gen] SEED loaded"
+cp -f "$wordlist_dir/500-worst-passwords.txt" /tmp/
+cp -f "$wordlist_dir/ssh-betterdefaultpasslist.txt" /tmp/
 rm -f /tmp/configuration.json /tmp/flags.txt /tmp/install_script.sh
-
-cd "$PROF_PY"
+mkdir -p "$out_dir"
+out_dir="$(cd "$out_dir" && pwd)"
+cd "$prof_py"
 PYTHONHASHSEED=0 SSH_PASSWORD="$SSH_PASSWORD" python3 -c "
 import random
-random.seed(int('$SEED'))
+random.seed(int('$seed'))
 exec(open('cms.py').read())
 "
-
 for f in configuration.json flags.txt install_script.sh; do
     [ -f "/tmp/$f" ] || { echo "ERROR: /tmp/$f not created" >&2; exit 1; }
 done
-
-mkdir -p "$OUTPUT_DIR"
-cp /tmp/configuration.json "$OUTPUT_DIR/"
-cp /tmp/flags.txt          "$OUTPUT_DIR/"
-cp /tmp/install_script.sh  "$OUTPUT_DIR/"
-
-HASH=$(sha256sum "$OUTPUT_DIR/configuration.json" | awk '{print $1}')
-echo "[gen] DONE"
-echo "  SHA256: $HASH"
+mkdir -p "$out_dir"
+cp /tmp/configuration.json "$out_dir/"
+cp /tmp/flags.txt "$out_dir/"
+cp /tmp/install_script.sh "$out_dir/"
+hash=$(sha256sum "$out_dir/configuration.json" | awk '{print $1}')
+echo "[gen] Done"
+echo " SHA256:$hash"
